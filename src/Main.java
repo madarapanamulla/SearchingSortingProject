@@ -1,31 +1,25 @@
 
 import java.util.Scanner;
-import java.util.Scanner;
 import java.util.Random;
 import java.util.Arrays;
 
 public class Main {
 
+    public static int[] generateRandomNumbers() {
 
-public static int[] generateRandomNumbers() {
+        Random random = new Random();
+        int[] numbers = new int[10];
 
-    Random random = new Random();
+        for (int i = 0; i < numbers.length; i++) {
+            numbers[i] = random.nextInt(201) - 100;
+        }
 
-    int[] numbers = new int[10];
-
-    for (int i = 0; i < numbers.length; i++) {
-
-        numbers[i] = random.nextInt(201) - 100;
+        return numbers;
     }
-
-    return numbers;
-}
-
 
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
-
         boolean running = true;
 
         while (running) {
@@ -45,96 +39,100 @@ public static int[] generateRandomNumbers() {
 
             String choice = scanner.nextLine().trim();
 
-            
-switch (choice) {
+            switch (choice) {
 
-    case "1":
-        System.out.print(
-            "In the list are values 0, ..., 9; " +
-            "which value would you like to search with linear search? "
-        );
+                case "1":
 
-        int linearTarget = Integer.parseInt(scanner.nextLine());
+                    System.out.print(
+                        "In the list are values 0, ..., 9; " +
+                        "which value would you like to search with linear search? "
+                    );
 
-        int[] linearNumbers = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+                    try {
+                        int target = Integer.parseInt(scanner.nextLine().trim());
 
-        if (SearchAlgorithms.linearSearch(linearNumbers, linearTarget)) {
-            System.out.println("Found");
-        } else {
-            System.out.println("Not found");
-        }
-        break;
+                        int[] numbers = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
 
+                        if (SearchAlgorithms.linearSearch(numbers, target)) {
+                            System.out.println("Found");
+                        } else {
+                            System.out.println("Not found");
+                        }
 
-    case "2":
-        System.out.print(
-            "In the list are values 0, ..., 9; " +
-            "which value would you like to search with binary search? "
-        );
+                    } catch (NumberFormatException e) {
+                        System.out.println("Please enter a valid integer.");
+                    }
 
-        int binaryTarget = Integer.parseInt(scanner.nextLine());
+                    break;
 
-        int[] binaryNumbers = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+                case "2":
 
-        if (SearchAlgorithms.binarySearch(binaryNumbers, binaryTarget)) {
-            System.out.println("Found");
-        } else {
-            System.out.println("Not found");
-        }
-        break;
+                    System.out.print(
+                        "In the list are values 0, ..., 9; " +
+                        "which value would you like to search with binary search? "
+                    );
 
+                    try {
+                        int target = Integer.parseInt(scanner.nextLine().trim());
 
-    
-case "3":
+                        int[] numbers = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
 
-    int[] insertionData = generateRandomNumbers();
+                        if (SearchAlgorithms.binarySearch(numbers, target)) {
+                            System.out.println("Found");
+                        } else {
+                            System.out.println("Not found");
+                        }
 
-    System.out.println("Data set before insertion sorting:");
-    System.out.println(Arrays.toString(insertionData));
+                    } catch (NumberFormatException e) {
+                        System.out.println("Please enter a valid integer.");
+                    }
 
-    SortingAlgorithms.insertionSort(insertionData);
+                    break;
 
-    System.out.println("Data set after insertion sorting:");
-    System.out.println(Arrays.toString(insertionData));
+                case "3":
 
-    break;
+                    int[] insertionData = generateRandomNumbers();
 
+                    System.out.println("Data set before insertion sorting:");
+                    System.out.println(Arrays.toString(insertionData));
 
-case "4":
+                    SortingAlgorithms.insertionSort(insertionData);
 
-    int[] quickData = generateRandomNumbers();
+                    System.out.println("Data set after insertion sorting:");
+                    System.out.println(Arrays.toString(insertionData));
 
-    System.out.println("Data set before quicksort:");
-    System.out.println(Arrays.toString(quickData));
+                    break;
 
-    SortingAlgorithms.quickSort(
-        quickData, 0, quickData.length - 1
-    );
+                case "4":
 
-    System.out.println("Data set after quicksort:");
-    System.out.println(Arrays.toString(quickData));
+                    int[] mergeData = generateRandomNumbers();
 
-    break;
+                    System.out.println("Data set before merge sorting:");
+                    System.out.println(Arrays.toString(mergeData));
 
+                    SortingAlgorithms.mergeSort(mergeData);
 
-    
-case "5":
+                    System.out.println("Data set after merge sorting:");
+                    System.out.println(Arrays.toString(mergeData));
 
-    PerformanceTest.runPerformanceTest();
+                    break;
 
-    break;
+                case "5":
 
+                    PerformanceTest.runPerformanceTest();
+                    break;
 
-    case "q":
-    case "Q":
-        running = false;
-        System.out.println("Application closed.");
-        break;
+                case "q":
+                case "Q":
 
-    default:
-        System.out.println("Invalid choice. Try again.");
-        }
+                    running = false;
+                    System.out.println("Application closed.");
+                    break;
 
+                default:
+
+                    System.out.println("Invalid choice. Try again.");
+            }
         }
 
         scanner.close();
